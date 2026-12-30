@@ -1,0 +1,53 @@
+*** первая версия ***
+ping_scanner/
+├── settings.py   ← все константы
+├── parser.py     ← разбор ввода пользователя → список IP
+├── scanner.py    ← ping + фоновый QThread-воркер
+├── gui.py        ← окно, стили, вся логика интерфейса
+└── main.py       ← точка входа
+
+
+main.py → gui.py → parser.py → settings.py
+                 → scanner.py → settings.py
+                 → settings.py
+
+
+*** вторая версия ***
+ping_scanner/
+├── settings.py      ← все константы
+├── parser.py        ← разбор ввода пользователя → список IP
+├── scanner.py       ← ping + фоновый QThread-воркер
+├── styles.py        ← сборка QSS из констант settings.py
+├── result_view.py   ← поле результатов, рендер строк, дубли, конфликты
+├── gui.py           ← окно и логика интерфейса
+└── main.py          ← точка входа
+
+main.py → gui.py → parser.py → settings.py
+                 → scanner.py → settings.py
+                 → result_view.py → settings.py
+                 → settings.py
+        → styles.py → settings.py
+
+
+*** третья версия ***
+ping_scanner/
+├── settings.py         ← все константы
+├── parser.py           ← разбор ввода пользователя → список IP
+├── scanner.py          ← ping + фоновый QThread-воркер
+├── network_discovery.py← обнаружение локальных и маршрутизируемых сетей
+├── styles.py           ← сборка QSS из констант settings.py
+├── result_view.py      ← поле результатов: рендер, дубли, конфликты
+├── gui.py              ← окно, элементы управления, масштабирование
+└── main.py             ← точка входа
+
+
+main.py → gui.py → parser.py → settings.py
+                 → scanner.py → settings.py
+                              → network_discovery.py → settings.py
+                 → result_view.py → settings.py
+                 → network_discovery.py → settings.py
+                 → styles.py → settings.py
+                 → settings.py
+        → styles.py → settings.py
+
+
